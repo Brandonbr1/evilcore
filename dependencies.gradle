@@ -65,7 +65,7 @@ dependencies {
 
 
     devOnlyNonPublishable(rfg.deobf("curse.maven:extra-utilities-225561:2264383"))
-    devOnlyNonPublishable(rfg.deobf("curse.maven:gravestone-mod-62929:2445976"))
+  //  devOnlyNonPublishable(rfg.deobf("curse.maven:gravestone-mod-62929:2445976"))
     //InfernalMobs-1.10.8-GTNH.jar
   //  devOnlyNonPublishable(rfg.deobf(project.files("libs/InfernalMobs-1.10.8-GTNH.jar")))
     devOnlyNonPublishable(project.files("libs/fakeores1.5.jar"));

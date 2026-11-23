@@ -17,6 +17,7 @@ import com.jerios.evilMinecraftFixes.evilOres.OresInteg;
 import com.jerios.evilMinecraftFixes.evilOres.world.EvilGenFakeOres;
 import com.jerios.evilMinecraftFixes.evilerRecipiesManager.EvilerRecipiesManager;
 import com.jerios.evilMinecraftFixes.extraUtilsEvents.ExtraUtilitiesPowerEvent;
+import com.jerios.evilMinecraftFixes.gravestones.GSTEST;
 import com.jerios.evilMinecraftFixes.hee.EntityCrystalBomb;
 import com.jerios.evilMinecraftFixes.hostileWorlds.HWSpawns;
 import com.jerios.evilMinecraftFixes.infernalMobs.CreeperMinionNiceUnableToBecomeRare;
@@ -33,13 +34,11 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockFire;
+import gravestone.item.enums.EnumCorpse;
 import net.minecraft.entity.*;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -64,8 +63,6 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-import java.util.Map;
-
 
 @Mod(modid = Evil.MODID, version = "1.0", name = "evilMinecraftFixes", acceptedMinecraftVersions = "[1.7.10]")
 public class Evil {
@@ -85,9 +82,14 @@ public class Evil {
 
     public static Item monsterSpawnerEgg;
 
+    public static EnumCorpse GIANT_COURPSE;
+
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
        // ReplaceMobFilter.replaceMobFilterWithInstanceThatDoesNotAttackBomby();
+
+
+
 
         monsterSpawnerEgg = new ItemSpawnEgg();
         GameRegistry.registerItem(monsterSpawnerEgg, "Evil Spawn Egg");
@@ -139,6 +141,9 @@ public class Evil {
         }
 
 
+
+
+
         MinecraftForge.EVENT_BUS.register(new DynamicDifficultyEvent());
         FMLCommonHandler.instance().bus().register(new DynamicDifficultyEvent());
 
@@ -174,6 +179,8 @@ public class Evil {
             GameRegistry.registerWorldGenerator(new EvilGenFakeOres(), 1);
         }
 
+
+
     }
 
 
@@ -198,6 +205,10 @@ public class Evil {
         if (Config.evilerMC)
         {
             EvilerRecipiesManager.add();
+        }
+
+        if (Loader.isModLoaded("GraveStone")) {
+       //     GSTEST.init();
         }
 
 

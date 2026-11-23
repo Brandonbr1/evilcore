@@ -165,6 +165,18 @@ public class ConfigASM {
     @Config.DefaultBoolean(true)
     public static boolean fireWormHPIncrease ;
 
+    @Config.Comment("HW TILE EXTENSION")
+    @Config.DefaultBoolean(true)
+    public static boolean tileHW ;
+
+    @Config.Comment("Zombie Awareness works in multiple dimensions")
+    @Config.DefaultBoolean(true)
+    public static boolean multiWorldZombieAwareness ;
+
+    @Config.Comment("Add additional gravestone content?")
+    @Config.DefaultBoolean(true)
+    public static boolean gravestoneAdditions ;
+
     @Config.Comment("Source Invasion Block harder to break, and is impossible to drop")
     @Config.DefaultBoolean(true)
     public static boolean invasionBlock ;

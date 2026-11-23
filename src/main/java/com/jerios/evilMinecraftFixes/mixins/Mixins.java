@@ -137,6 +137,47 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> ConfigASM.fireWormHPIncrease)
         .addCommonMixins("hw.MixinFireWorm")),
 
+
+    EXTEND_TILE_HW(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.tileHW)
+        .addCommonMixins("hw.MixinHWTile")),
+
+    ZA_FASTUTIL(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.ZA)
+        .setApplyIf(() -> ConfigASM.multiWorldZombieAwareness)
+        .addCommonMixins("zombieAwareness.MixinZAUtil")),
+
+
+  //  GRAVESTONE_CORPSE(new MixinBuilder().setPhase(Phase.LATE)
+      //  .addRequiredMod(TargetMods.GRAVESTONE)
+    //    .setApplyIf(() -> ConfigASM.gravestoneAdditions)
+     //   .addCommonMixins("gravestone.MixinCorpseHelper")),
+
+
+  //  GRAVESTONE_CORPSE2(new MixinBuilder().setPhase(Phase.LATE)
+     //   .addRequiredMod(TargetMods.GRAVESTONE)
+     //   .setApplyIf(() -> ConfigASM.gravestoneAdditions)
+     //   .addClientMixins("gravestone.MixinItemGSCorpseRenderer")),
+
+
+    ZA_ZOMBIEAWARENESS(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.ZA)
+        .setApplyIf(() -> ConfigASM.multiWorldZombieAwareness)
+        .addCommonMixins("zombieAwareness.MixinZombieAwareness")),
+
+
+    ZA_EVENT(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.ZA)
+        .setApplyIf(() -> ConfigASM.multiWorldZombieAwareness)
+        .addCommonMixins("zombieAwareness.MixinZAEventHandlerFML")),
+
+    ZA_EVENT2(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.ZA)
+        .setApplyIf(() -> ConfigASM.multiWorldZombieAwareness)
+        .addCommonMixins("zombieAwareness.MixinZAEventHandler")),
+
+
     PM_THIRST_DEPLETION(new MixinBuilder().setPhase(Phase.LATE)
         .addRequiredMod(TargetMods.PM)
         .addRequiredMod(TargetMods.THIRST)

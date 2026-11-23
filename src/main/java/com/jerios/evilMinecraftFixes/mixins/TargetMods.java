@@ -12,6 +12,8 @@ public enum TargetMods implements ITargetMod {
     BETTERJUNGLES("BetterJungles"),
     AD_INF("dextersnether"),
     ORE("fakeores"),
+    ZA("ZAMod"),
+    GRAVESTONE("GraveStone"),
     MP("moveplus"),
     MUTANT("MutantCreatures"),
     HARDCORE_WITHER("hardcorewither"),
