@@ -377,6 +377,11 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> ConfigASM.betterJungleBugFix)
         .addCommonMixins("jungles.MixinBJBiome")),
 
+    BETTER_JUNGLES_SAPLING(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.BETTERJUNGLES)
+        .setApplyIf(() -> ConfigASM.betterJungleBugFix)
+        .addCommonMixins("jungles.MixinItemMahogonySappling")),
+
     BETTER_JUNGLES_CONFIG(new MixinBuilder().setPhase(Phase.LATE)
         .addRequiredMod(TargetMods.BETTERJUNGLES)
         .setApplyIf(() -> ConfigASM.betterJungleBugFix)

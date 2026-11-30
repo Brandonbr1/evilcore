@@ -159,7 +159,7 @@ public class AthenaEvents {
             List list = wither.worldObj.getEntitiesWithinAABBExcludingEntity(wither, wither.boundingBox.expand(64, 32, 64));
 
 
-            if (random.nextInt(2) == 0) {
+            if (random.nextInt(320) == 0) {
 
 
                 for (int i = 0; i < list.size(); i++) {
