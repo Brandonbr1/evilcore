@@ -17,9 +17,9 @@ import com.jerios.evilMinecraftFixes.evilOres.OresInteg;
 import com.jerios.evilMinecraftFixes.evilOres.world.EvilGenFakeOres;
 import com.jerios.evilMinecraftFixes.evilerRecipiesManager.EvilerRecipiesManager;
 import com.jerios.evilMinecraftFixes.extraUtilsEvents.ExtraUtilitiesPowerEvent;
-import com.jerios.evilMinecraftFixes.gravestones.GSTEST;
 import com.jerios.evilMinecraftFixes.hee.EntityCrystalBomb;
 import com.jerios.evilMinecraftFixes.hostileWorlds.HWSpawns;
+import com.jerios.evilMinecraftFixes.hw.HWServerTickHandler;
 import com.jerios.evilMinecraftFixes.infernalMobs.CreeperMinionNiceUnableToBecomeRare;
 import com.jerios.evilMinecraftFixes.infernalMobs.InfernalMobsMakeNeturalMobsAgressiveEvent;
 import com.jerios.evilMinecraftFixes.infernalMobs.InfernalMobsSaveHandler;
@@ -34,7 +34,6 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
-import gravestone.item.enums.EnumCorpse;
 import net.minecraft.entity.*;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
@@ -81,8 +80,6 @@ public class Evil {
     public static Evil INSTANCE;
 
     public static Item monsterSpawnerEgg;
-
-    public static EnumCorpse GIANT_COURPSE;
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
@@ -138,6 +135,11 @@ public class Evil {
             MinecraftForge.EVENT_BUS.register(new CreeperMinionNiceUnableToBecomeRare());
             }
 
+        }
+
+        if (Loader.isModLoaded("HostileWorlds")) {
+            MinecraftForge.EVENT_BUS.register(new HWServerTickHandler());
+            FMLCommonHandler.instance().bus().register(new HWServerTickHandler());
         }
 
 

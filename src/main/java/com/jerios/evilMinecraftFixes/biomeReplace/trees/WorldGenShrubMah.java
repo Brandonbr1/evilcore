@@ -14,8 +14,6 @@ public class WorldGenShrubMah extends WorldGenTrees
 {
     private int field_150528_a;
     private int field_150527_b;
-    private static final String __OBFID = "CL_00000411";
-
     public WorldGenShrubMah(int metaWood, int metaL)
     {
         super(false);

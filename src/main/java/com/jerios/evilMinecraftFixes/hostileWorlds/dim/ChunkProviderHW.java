@@ -23,14 +23,14 @@ public class ChunkProviderHW implements IChunkProvider {
     private final Block[] cachedBlockIDs = new Block[256];
     private final byte[] cachedBlockMetadata = new byte[256];
 
-    private WorldGenLakes airWorldCorruption;
+    private final WorldGenLakes airWorldCorruption;
 
     public ChunkProviderHW(World p_i2004_1_, long p_i2004_2_)
     {
         this.worldObj = p_i2004_1_;
-        this.random = new Random(p_i2004_2_ >> System.currentTimeMillis());
+        this.random = new Random(p_i2004_2_);
 
-        airWorldCorruption = new WorldGenLakes(Blocks.air);
+             airWorldCorruption = new WorldGenLakes(Blocks.air);
             for (int j = 0; j < 8; ++j)
             {
 
@@ -92,21 +92,6 @@ public class ChunkProviderHW implements IChunkProvider {
                     for (int j1 = 0; j1 < 16; ++j1)
                     {
 
-                        if (random.nextInt(25) == 0)
-                        {
-                            int a = k & 15;
-                            if (a < 5 && a > 2)
-                            {
-                                block = Blocks.air;
-                            }
-
-                            if (random.nextInt(8) == 0)
-                            {
-                                block = Blocks.lava;
-                            }
-
-                        }
-
                             extendedblockstorage.func_150818_a(i1, k & 15, j1, block);
                             extendedblockstorage.setExtBlockMetadata(i1, k & 15, j1, this.cachedBlockMetadata[k]);
 
@@ -139,6 +124,7 @@ public class ChunkProviderHW implements IChunkProvider {
     /**
      * Populates chunk with ores etc etc
      */
+    @Override
     public void populate(IChunkProvider p_73153_1_, int p_73153_2_, int p_73153_3_)
     {
         int k = p_73153_2_ * 16;
@@ -149,7 +135,7 @@ public class ChunkProviderHW implements IChunkProvider {
         long j1 = this.random.nextLong() / 2L * 2L + 1L;
         this.random.setSeed((long)p_73153_2_ * i1 + (long)p_73153_3_ * j1 ^ this.worldObj.getSeed());
 
-        biomegenbase.decorate(this.worldObj, this.random, k, l);
+       biomegenbase.decorate(this.worldObj, this.random, k, l);
 
         int l1;
         int i2;
@@ -158,7 +144,7 @@ public class ChunkProviderHW implements IChunkProvider {
         if (this.random.nextInt(8) == 0)
         {
             l1 = k + this.random.nextInt(16) + 8;
-            i2 = 4;
+            i2 = random.nextInt(3);
             j2 = l + this.random.nextInt(16) + 8;
 
           //  if (this.random.nextInt(4) == 0)

@@ -215,6 +215,50 @@ public enum Mixins implements IMixins {
         .addCommonMixins("hw.MixinBlockWeilder")),
 
 
+    HW_1(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinBlockWeilder")),
+
+
+    HW_2(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinEntityMetorite")),
+
+
+    HW_3(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinHWDimensionManager")),
+
+    HW_4(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinHWInvasionCaves")),
+
+    HW_5(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinInvasionPortalCatacombs")),
+
+    HW_6(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinJobGroupHorde")),
+
+
+    HW_7(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinTileEntityAuraCurse")),
+
+    HW_8(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.HWINVASION)
+        .setApplyIf(() -> ConfigASM.hwInvasionBug)
+        .addCommonMixins("hw.MixinTileEntitySourceInvasion")),
+
+
     OREBOSS(new MixinBuilder().setPhase(Phase.LATE)
         .addRequiredMod(TargetMods.ORE)
         .setApplyIf(() -> ConfigASM.newOreBossPhase)
@@ -305,6 +349,7 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> ConfigASM.hardCreeper)
         .addCommonMixins("specialMobs.MixinEntityDrowningCreeper")),
 
+
     SPM_CREEPER3(new MixinBuilder().setPhase(Phase.LATE)
         .addRequiredMod(TargetMods.SPM)
         .setApplyIf(() -> ConfigASM.hardCreeper)
@@ -315,6 +360,17 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMods.SPM)
         .setApplyIf(() -> ConfigASM.hardCreeper)
         .addCommonMixins("specialMobs.MixinEntityLightningCreeper")),
+
+    SPM_CREEPER5(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.SPM)
+        .setApplyIf(() -> ConfigASM.hardCreeper)
+        .addCommonMixins("specialMobs.MixinEntity_DarkCreeper")),
+
+    SPM_CREEPER6(new MixinBuilder().setPhase(Phase.LATE)
+        .addRequiredMod(TargetMods.SPM)
+        .setApplyIf(() -> ConfigASM.hardCreeper)
+        .addCommonMixins("specialMobs.MixinEntity_EntityDirtCreeper")),
+
 
     BETTER_JUNGLES_BIOME(new MixinBuilder().setPhase(Phase.LATE)
         .addRequiredMod(TargetMods.BETTERJUNGLES)

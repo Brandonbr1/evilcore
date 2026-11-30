@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import toast.specialMobs.entity.creeper.EntityDarkCreeper;
 import toast.specialMobs.entity.creeper.EntityEnderCreeper;
 import toast.specialMobs.entity.creeper.Entity_SpecialCreeper;
 
@@ -90,13 +91,6 @@ public class MixinEntity_SpecialCreeper extends EntityCreeper implements IGetCre
     private Explosion evil$redirectCharged(World instance, Entity p_72876_1_, double p_72876_2_, double p_72876_4_, double p_72876_6_, float p_72876_8_, boolean p_72876_9_) {
         boolean flag = this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing");
 
-     /**   if (creeperAlreadyExplode) {
-            if (this.timeSinceIgnited < this.fuseTime) {
-
-                this.setCreeperState(-1);
-            }
-        }
-**/
         if (this.timeSinceIgnited >= this.fuseTime) {
             this.setCreeperState(-1);
             timeSinceIgnited = 0;

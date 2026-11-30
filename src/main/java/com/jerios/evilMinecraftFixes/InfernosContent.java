@@ -12,7 +12,7 @@ public class InfernosContent {
     public static void addContent() {
 
 
-        goldenMilk = (new ItemBucketMilk()).setUnlocalizedName("golden_bucket_milk").setTextureName("dextersnether:golden_bucket_milk").setCreativeTab(DextersNether.tabDextersNether);
+        goldenMilk = (new ItemBucketMilk()).setUnlocalizedName("golden_bucket_milk").setTextureName("evilmc:golden_bucket_milk").setCreativeTab(DextersNether.tabDextersNether);
         ContentRegistry.registerItm(goldenMilk, "Golden Milk Bucket");
 
 

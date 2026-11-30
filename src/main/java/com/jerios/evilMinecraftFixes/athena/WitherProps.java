@@ -15,6 +15,7 @@ import net.minecraftforge.event.entity.EntityEvent;
 public class WitherProps implements IExtendedEntityProperties {
     public int ticks = 0;
     public boolean exploded = false;
+    public int push = 0;
 
     public boolean immuneToExplosions;
     public boolean forcePinchMode;
@@ -34,6 +35,7 @@ public class WitherProps implements IExtendedEntityProperties {
         propertyData.setBoolean("immuneTOExplsoionsEvil", immuneToExplosions);
         propertyData.setBoolean("EvilForcePinch", forcePinchMode);
         propertyData.setBoolean("EvilwitherIsDesperate", witherIsDesperate);
+        propertyData.setInteger("PushTimer", push);
 
         // Write data to propertyData
 
@@ -46,11 +48,12 @@ public class WitherProps implements IExtendedEntityProperties {
         if(compound.hasKey(PROP_NAME, Constants.NBT.TAG_COMPOUND)) {
             NBTTagCompound propertyData = compound.getCompoundTag(PROP_NAME);
 
-            propertyData.getInteger("tickEvil");
-            propertyData.getBoolean("tickEvil");
-            propertyData.getBoolean("immuneTOExplsoionsEvil");
-            propertyData.getBoolean("EvilForcePinch");
-            propertyData.getBoolean("EvilwitherIsDesperate");
+            this.ticks =  propertyData.getInteger("tickEvil");
+            this.exploded =   propertyData.getBoolean("tickEvil");
+         this.immuneToExplosions =   propertyData.getBoolean("immuneTOExplsoionsEvil");
+         this.forcePinchMode =   propertyData.getBoolean("EvilForcePinch");
+          this.witherIsDesperate =  propertyData.getBoolean("EvilwitherIsDesperate");
+          this.push = propertyData.getInteger("PushTimer");
         }
 
     }

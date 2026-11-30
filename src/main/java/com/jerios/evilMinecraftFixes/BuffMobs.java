@@ -22,7 +22,7 @@ public class BuffMobs {
                 EntityPlayer player = (EntityPlayer) event.entity;
                 if (player.worldObj.provider != null && player.worldObj.provider.dimensionId == -1) {
 
-                Config.oreAttack = true;
+                    Config.oreAttack = true;
 
 
                 }

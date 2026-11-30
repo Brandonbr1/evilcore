@@ -5,18 +5,16 @@ import CoroUtil.util.CoroUtilBlock;
 import CoroUtil.util.CoroUtilEntity;
 import ZombieAwareness.ZAEventHandler;
 import ZombieAwareness.ZAUtil;
-import ZombieAwareness.ZombieAwareness;
 import ZombieAwareness.config.ZAConfig;
 import ZombieAwareness.config.ZAConfigFeatures;
 import ZombieAwareness.config.ZAConfigPlayerLists;
 import ZombieAwareness.config.ZAConfigSpawning;
 import com.jerios.evilMinecraftFixes.zombieAwareness.ZombieAwarenessData;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.relauncher.Side;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.monster.EntityCreeper;
@@ -62,7 +60,7 @@ public class MixinZAEventHandler {
             EntityLivingBase ent = entityLivingBase;
             if (ent instanceof EntityMob && !(ent instanceof ICoroAI) && (ZAConfigPlayerLists.blacklistUsedAITick && (EntityList.getEntityString(ent) == null || !ZAConfigPlayerLists.forceListUsedAITickAsWhitelist && !ZAConfigPlayerLists.blacklistAITick.toLowerCase().contains(EntityList.getEntityString(ent).toLowerCase()) || ZAConfigPlayerLists.forceListUsedAITickAsWhitelist && ZAConfigPlayerLists.blacklistAITick.toLowerCase().contains(EntityList.getEntityString(ent).toLowerCase())) || !ZAConfigPlayerLists.blacklistUsedAITick && !(ent instanceof EntityEnderman) && !(ent instanceof EntityWolf) && !(ent instanceof EntityCreeper) && !(ent instanceof EntityPigZombie))) {
                 //TODO: REMOVE THREADED AI THAT CAUSES MORE ISSUES THAN IT SOLVES
-                //   ZAUtil.aiTick((EntityLiving)ent);
+                   ZAUtil.aiTick((EntityLiving)ent);
                 //  if (!((EntityLiving)ent).getNavigator().noPath() && ent.onGround && ent.isCollidedHorizontally) {
                 //  }
 

@@ -28,7 +28,7 @@ public class MixinEntityWitherSkull extends EntityFireball {
     EntityWither evil$entityWither;
 
     /**
-     * @author
+     * @author Jerios
      * @reason
      */
     @Overwrite
@@ -125,7 +125,7 @@ public class MixinEntityWitherSkull extends EntityFireball {
                 this.setDead();
             } else if (evil$entityWither.isArmored()) {
                     if (rand.nextInt(28) == 0) {
-                        System.out.println("MY code here was ran");
+                       // System.out.println("MY code here was ran");
 
                         for (int i = 0; i <= explodeCounter; i++) {
                             if (i >= explodeCounter)  {

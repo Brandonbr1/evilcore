@@ -34,7 +34,6 @@ public class EntityWitherDeathManager extends Entity {
 
             if (entity instanceof EntityPlayer) {
                 EntityPlayer player = (EntityPlayer) entity;
-             //   gloabalPlayer = player;
                 double dx = this.posX - player.posX;
                 double dy = this.posY - player.posY;
                 double dz = this.posZ - player.posZ;
@@ -65,9 +64,19 @@ public class EntityWitherDeathManager extends Entity {
         if (!this.worldObj.isRemote) {
             ticks++;
             if (ticks == 120) {
-                for (int i = 0; i < 10; i++) {
-                    this.worldObj.newExplosion(this, this.posX - i, this.posY - i, this.posZ - i, 8.0F, true,true);
-                    this.worldObj.newExplosion(this, this.posX + i, this.posY + i, this.posZ + i, 8.0F,true, true);
+                for (int i = 0; i < 25; i++) {
+                    worldObj.newExplosion(this, this.posX - i, this.posY - i, this.posZ - i, 12.0F, true,true);
+
+                    worldObj.newExplosion(this, this.posX + i, this.posY + i, this.posZ + i, 12.0F,true, true);
+
+                    worldObj.newExplosion(this, this.posX + i, this.posY - i, this.posZ - i, 12.0F,true, true);
+
+                    worldObj.newExplosion(this, this.posX - i, this.posY + i, this.posZ + i, 12.0F,true, true);
+
+                    worldObj.newExplosion(this, this.posX + i, this.posY - i, this.posZ + i, 12.0F,true, true);
+
+                    worldObj.newExplosion(this, this.posX - i, this.posY + i, this.posZ - i, 12.0F,true, true);
+
                 }
 
             }

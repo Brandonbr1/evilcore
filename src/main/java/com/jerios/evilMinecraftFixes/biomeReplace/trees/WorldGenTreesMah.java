@@ -21,8 +21,6 @@ public class WorldGenTreesMah extends WorldGenAbstractTree {
     private final int metaWood;
     /** The metadata value of the leaves to use in tree generation. */
     private final int metaLeaves;
-    private static final String __OBFID = "CL_00000438";
-
     public WorldGenTreesMah(boolean p_i2027_1_)
     {
         this(p_i2027_1_, 4, 0, 0, false);

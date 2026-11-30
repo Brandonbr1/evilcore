@@ -1,0 +1,2 @@
+BETTER JUNGLES LEAVE FAST HAS NO TEXTURE, TODO: FIX
+Creepers endless explosion bug must be fixed for certain special creepers like drowing as well.

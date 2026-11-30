@@ -161,6 +161,10 @@ public class ConfigASM {
     @Config.DefaultBoolean(true)
     public static boolean blockWilderBuff ;
 
+    @Config.Comment("Hostile World test cfg")
+    @Config.DefaultBoolean(true)
+    public static boolean hwInvasionBug ;
+
     @Config.Comment("Increase Fire Worm HP")
     @Config.DefaultBoolean(true)
     public static boolean fireWormHPIncrease ;

@@ -22,6 +22,7 @@ public class MixinZAEventHandlerFML {
     @Overwrite(remap = false)
     @SubscribeEvent
     public void tickServer(TickEvent.ServerTickEvent event) {
+
     }
 
     @SubscribeEvent

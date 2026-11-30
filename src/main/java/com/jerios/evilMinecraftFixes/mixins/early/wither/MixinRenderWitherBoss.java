@@ -13,6 +13,9 @@ import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RenderWither.class)
 public class MixinRenderWitherBoss  extends RenderLiving
@@ -24,6 +27,16 @@ public class MixinRenderWitherBoss  extends RenderLiving
         super(p_i1262_1_, p_i1262_2_);
     }
 
+
+    @Inject(method = "doRender(Lnet/minecraft/entity/boss/EntityWither;DDDFF)V", at= @At(value = "INVOKE", target = "Lnet/minecraft/entity/boss/BossStatus;setBossStatus(Lnet/minecraft/entity/boss/IBossDisplayData;Z)V", shift = At.Shift.AFTER))
+    private void in(EntityWither p_76986_1_, double p_76986_2_, double p_76986_4_, double p_76986_6_, float p_76986_8_, float p_76986_9_, CallbackInfo ci) {
+        if (p_76986_1_.isArmored()) {
+            // black
+            BossStatus.bossName = EnumChatFormatting.BLACK + "YOUR DEMISE";
+        } else {
+            BossStatus.bossName = "ATHENA THE WITHER, GODESS OF WAR";
+        }
+    }
     /**
   * @author
   * @reason
@@ -32,10 +45,7 @@ public class MixinRenderWitherBoss  extends RenderLiving
     public void doRender(EntityWither p_76986_1_, double p_76986_2_, double p_76986_4_, double p_76986_6_, float p_76986_8_, float p_76986_9_)
     {
         BossStatus.setBossStatus(p_76986_1_, true);
-        if (p_76986_1_.isArmored()) {
-            // black
-            BossStatus.bossName = EnumChatFormatting.BLACK + "YOUR DEMISE";
-        }
+
         int i = ((ModelWither)this.mainModel).func_82903_a();
 
         if (i != this.field_82419_a)

@@ -28,13 +28,13 @@ public class MixinBedrockWither extends EntityMob {
     }
 
     /**
-     * @author
-     * @reason
+     * @author Jerios
+     * @reason Dummy
      */
     @Overwrite
     public int getTotalArmorValue()
     {
-        if (worldObj != null) {
+        if (worldObj != null && !worldObj.isRemote) {
             return EvilData.get(worldObj).isAgressiveStage3() ? 14 : 4 + EvilData.get(worldObj).athenaDeath;
         }
         return 4;
@@ -68,8 +68,8 @@ public class MixinBedrockWither extends EntityMob {
 
 
     /**
-     * @author _
-     * @reason _
+     * @author Jerios
+     * @reason Make her projectiles insane
      */
     @Overwrite
     private void func_82209_a(int p_82209_1_, double p_82209_2_, double p_82209_4_, double p_82209_6_, boolean p_82209_8_)
@@ -199,10 +199,14 @@ public class MixinBedrockWither extends EntityMob {
         }
     }
 
-    @Shadow
+    /**
+     * @author Jerios
+     * @reason Athena armor mode gets activated sooner
+     */
+    @Overwrite
     public boolean isArmored()
     {
-        if (worldObj != null) {
+        if (worldObj != null && !worldObj.isRemote) {
             if (EvilData.get(worldObj).isAgressiveStage1()) {
                 return this.getHealth() <= this.getMaxHealth() / 1.8F;
             }

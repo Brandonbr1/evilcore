@@ -42,6 +42,14 @@ public class MixinZombieAwareness {
     @Overwrite(remap = false)
     public void worldTick(World world) {
         if (!world.isRemote) {
+
+            if (world.provider.dimensionId == 0)
+            {
+                manageCallbackQueue();
+            }
+
+
+
             int lastCountZombies = 0;
             int lastCountMobsSurface = 0;
             int lastCountMobsCaves = 0;
