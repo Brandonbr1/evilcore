@@ -205,8 +205,10 @@ public class ContentRegistry {
         registerBlock(blockQuicksand, "Quicksand");
 
 
-        spiderNest = new BlockSpiderNest();
-        registerBlock(spiderNest, "Spider Nest");
+        if (Loader.isModLoaded("SpecialMobs")) {
+            spiderNest = new BlockSpiderNest();
+            registerBlock(spiderNest, "Spider Nest");
+        }
 
         GameRegistry.registerTileEntity(TileEntityCharger.class, "EvilCharger");
 

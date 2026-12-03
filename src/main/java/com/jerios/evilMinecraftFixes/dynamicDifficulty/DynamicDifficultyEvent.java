@@ -24,7 +24,7 @@ public class DynamicDifficultyEvent {
                     {
                         EvilData data = EvilData.get(tickEvent.world);
                         if (data != null) {
-                        data.increaseTicks();
+                            data.increaseTicks();
                         }
                     }
                 }
@@ -37,13 +37,13 @@ public class DynamicDifficultyEvent {
         if (!world.isRemote) {
             EvilData data = EvilData.get(world);
             // only spawn after invasion
-            if (data!= null&&data.worldTicks <= 143999)
+            if (data!= null &&data.worldTicks <= 143999)
             {
                 EntityLivingBase ent = spawnEvent.entityLiving;
 
                 if (ent instanceof ZombieMiner || ent instanceof ZombieHungry || ent instanceof ZombieClimber || ent instanceof ZombieClawer)
                 {
-                spawnEvent.setResult(Event.Result.DEFAULT);
+                spawnEvent.setResult(Event.Result.DENY);
                 }
             }
         }

@@ -12,9 +12,9 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> ConfigASM.math)
         .addCommonMixins("math.MixinEntityLookHelper")),
 
-    BETA_FIRE(new MixinBuilder().setPhase(Phase.EARLY)
-        .setApplyIf(() -> ConfigASM.betaFireSpread)
-        .addCommonMixins("hard.MixinBlockFire")),
+    //BETA_FIRE(new MixinBuilder().setPhase(Phase.EARLY)
+      //  .setApplyIf(() -> ConfigASM.betaFireSpread)
+      //  .addCommonMixins("hard.MixinBlockFire")),
 
     DRAGON(new MixinBuilder().setPhase(Phase.EARLY)
         .setApplyIf(() -> ConfigASM.jeanHarder)
@@ -214,49 +214,6 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> ConfigASM.blockWilderBuff)
         .addCommonMixins("hw.MixinBlockWeilder")),
 
-
-    HW_1(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinBlockWeilder")),
-
-
-    HW_2(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinEntityMetorite")),
-
-
-    HW_3(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinHWDimensionManager")),
-
-    HW_4(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinHWInvasionCaves")),
-
-    HW_5(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinInvasionPortalCatacombs")),
-
-    HW_6(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinJobGroupHorde")),
-
-
-    HW_7(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinTileEntityAuraCurse")),
-
-    HW_8(new MixinBuilder().setPhase(Phase.LATE)
-        .addRequiredMod(TargetMods.HWINVASION)
-        .setApplyIf(() -> ConfigASM.hwInvasionBug)
-        .addCommonMixins("hw.MixinTileEntitySourceInvasion")),
 
 
     OREBOSS(new MixinBuilder().setPhase(Phase.LATE)

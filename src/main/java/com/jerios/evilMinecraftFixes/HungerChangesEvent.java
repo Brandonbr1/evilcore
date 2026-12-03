@@ -15,7 +15,7 @@ public class HungerChangesEvent {
     @SubscribeEvent
     public void playerTick(TickEvent.PlayerTickEvent event) {
         EntityPlayer player = event.player;
-        if (event.phase == TickEvent.Phase.END && !player.worldObj.isRemote) {
+        if (event.phase == TickEvent.Phase.END && !player.worldObj.isRemote && !player.capabilities.isCreativeMode) {
             player.getFoodStats().addExhaustion(0.01f);
 
             Collection<PotionEffect> p = player.getActivePotionEffects();
@@ -23,13 +23,13 @@ public class HungerChangesEvent {
             ArrayList<PotionEffect> copiedPotionList = new ArrayList<>(p);
 
             for (int i = 0; i < copiedPotionList.size(); i++) {
-                PotionEffect potionEffect = copiedPotionList.get(i);
+             //   PotionEffect potionEffect = copiedPotionList.get(i);
 
-                Potion potion = Potion.potionTypes[potionEffect.getPotionID()];
+             //   Potion potion = Potion.potionTypes[potionEffect.getPotionID()];
 
-                if (potion.isBadEffect()) {
-                    player.getFoodStats().addExhaustion(0.05f);
-                }
+              //  if (potion.isBadEffect()) {
+               //     player.getFoodStats().addExhaustion(0.05f);
+               // }
 
                 if (player.isPotionActive(Potion.hunger)) {
                     player.getFoodStats().addExhaustion(0.05f);

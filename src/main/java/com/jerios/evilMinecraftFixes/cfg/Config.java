@@ -14,6 +14,8 @@ public class Config {
     public static int healTimer;
     public static boolean naturalRegeneration;
 
+    public static boolean insenseHunger;
+
     public static boolean oreAttack;
 
     public static boolean pigmenAgressiveIfModifier;
@@ -100,6 +102,8 @@ public class Config {
 
         evilerMC = configuration.getBoolean("EVILER MC RECIPIES", "Content", true, "ENABLE ONLY IF YOU ARE IN EVILER MC");
 
+
+        insenseHunger = configuration.getBoolean("Hunger changes", "Player", true, "Hunger effect drains hunger uch faster along with a natural hunger drain even if still(slow)");
 
         if (configuration.hasChanged()) {
             configuration.save();

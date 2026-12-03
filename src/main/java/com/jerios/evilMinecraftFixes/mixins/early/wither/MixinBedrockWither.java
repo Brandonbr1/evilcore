@@ -288,14 +288,14 @@ public class MixinBedrockWither extends EntityMob {
             if (entity != null)
             {
                 // rise up, hardly in player hit range if in desperate mode
-                if (this.getHealth() <= 35 && this.posY < entity.posY + 2D || this.posY < entity.posY + 1.0D || !this.isArmored() && this.posY < entity.posY + 14.0D)
+                if (this.getHealth() <= 35 && this.posY < entity.posY + 1D || this.posY < entity.posY || !this.isArmored() && this.posY < entity.posY + 14.0D)
                 {
                     if (this.motionY < 0.0D)
                     {
                         this.motionY = 0.0D;
                     }
 
-                    this.motionY += (0.5D - this.motionY) * 0.6000000238418579D;
+                    this.motionY += (0.6D - this.motionY) * 0.6000000238418579D;
                 }
 
                 double d0 = entity.posX - this.posX;

@@ -55,7 +55,7 @@ public class AthenaEvents {
                 hurtEvent.ammount *= 0.3f;
             }
 
-            hurtEvent.ammount = Math.min(15, hurtEvent.ammount);
+            hurtEvent.ammount = Math.min(40, hurtEvent.ammount);
 
 
             if (e instanceof EntityPlayer ) {
@@ -256,18 +256,18 @@ public class AthenaEvents {
                                 if (desperateWither) {
                                     player.addPotionEffect(new PotionEffect(Potion.confusion.id, 300, 4));
 
-                                    if (props.ticks % 1200 == 0 || world.rand.nextInt(150) == 0) {
-                                        player.addPotionEffect(new PotionEffect(Potion.blindness.id, 60, 4));
+                                   if (props.ticks % 1200 == 0) {
+                                     player.addPotionEffect(new PotionEffect(Potion.blindness.id, 60, 4));
 
                                     }
 
 
-                                    if (world.rand.nextBoolean()) {
-                                        player.hurtTime--;
-                                        if (random.nextBoolean()) {
+
+                                        if (world.rand.nextInt(160) == 0)
+                                        {
                                             damamgeTools(player, world);
                                         }
-                                    }
+
 
                                     if (world.rand.nextInt(24) == 0) {
 
@@ -326,9 +326,9 @@ public class AthenaEvents {
 
 
 
-                                if (world.rand.nextInt(16) == 0) {
+                                if (world.rand.nextInt(160) == 0)
+                                {
                                     damamgeTools(player, world);
-
                                 }
 
 

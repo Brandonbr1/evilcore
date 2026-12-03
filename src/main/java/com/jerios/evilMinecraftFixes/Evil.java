@@ -19,7 +19,6 @@ import com.jerios.evilMinecraftFixes.evilerRecipiesManager.EvilerRecipiesManager
 import com.jerios.evilMinecraftFixes.extraUtilsEvents.ExtraUtilitiesPowerEvent;
 import com.jerios.evilMinecraftFixes.hee.EntityCrystalBomb;
 import com.jerios.evilMinecraftFixes.hostileWorlds.HWSpawns;
-import com.jerios.evilMinecraftFixes.hw.HWServerTickHandler;
 import com.jerios.evilMinecraftFixes.infernalMobs.CreeperMinionNiceUnableToBecomeRare;
 import com.jerios.evilMinecraftFixes.infernalMobs.InfernalMobsMakeNeturalMobsAgressiveEvent;
 import com.jerios.evilMinecraftFixes.infernalMobs.InfernalMobsSaveHandler;
@@ -85,6 +84,9 @@ public class Evil {
     public void preInit(FMLPreInitializationEvent event) {
        // ReplaceMobFilter.replaceMobFilterWithInstanceThatDoesNotAttackBomby();
 
+        if (Loader.isModLoaded("BetterJungles")) {
+            JungleReplacer.replaceBiome();
+        }
 
 
 
@@ -137,21 +139,11 @@ public class Evil {
 
         }
 
-        if (Loader.isModLoaded("HostileWorlds")) {
-            MinecraftForge.EVENT_BUS.register(new HWServerTickHandler());
-            FMLCommonHandler.instance().bus().register(new HWServerTickHandler());
-        }
-
-
-
-
 
         MinecraftForge.EVENT_BUS.register(new DynamicDifficultyEvent());
         FMLCommonHandler.instance().bus().register(new DynamicDifficultyEvent());
 
-        if (Loader.isModLoaded("BetterJungles")) {
-            JungleReplacer.replaceBiome();
-        }
+
 
         if (Loader.isModLoaded("thirstmod")) {
             MinecraftForge.EVENT_BUS.register(new ThirstEvents());

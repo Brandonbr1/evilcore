@@ -19,10 +19,6 @@ public class ConfigASM {
     @Config.DefaultBoolean(true)
     public static boolean math;
 
-    @Config.Comment("Faster Fire spreading?")
-    @Config.DefaultBoolean(true)
-    public static boolean betaFireSpread;
-
     @Config.Comment("Make Jean Harder?")
     @Config.DefaultBoolean(true)
     public static boolean jeanHarder;
